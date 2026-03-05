@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ISSI Digital | Websites for Service Businesses</title>
+  <meta name="description" content="ISSI Digital builds modern, conversion-focused websites for service businesses and local companies." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --line: #e2e8f0;
+      --dark: #0f172a;
+      --accent: #0ea5e9;
+      --accent-dark: #0284c7;
+      --shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 40%, #ffffff 100%);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .container {
+      width: min(1120px, calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.9);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.95);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 76px;
+      gap: 1rem;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.12rem;
+      line-height: 1.1;
+    }
+
+    .brand p {
+      margin: 0.2rem 0 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.95rem 1.35rem;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: 0.2s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--dark);
+      color: #fff;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+    }
+
+    .btn-primary:hover { transform: translateY(-1px); background: #020617; }
+
+    .btn-secondary {
+      background: #fff;
+      border-color: var(--line);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover { background: #f8fafc; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 5.5rem 0 4rem;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(60px);
+      opacity: 0.45;
+      z-index: -1;
+    }
+
+    .hero::before {
+      width: 320px;
+      height: 320px;
+      background: #bae6fd;
+      top: -60px;
+      right: -60px;
+    }
+
+    .hero::after {
+      width: 280px;
+      height: 280px;
+      background: #c7d2fe;
+      left: -40px;
+      bottom: -20px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.92);
+      border-radius: 999px;
+      padding: 0.5rem 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      box-shadow: 0 10px 30px rgba(15,23,42,0.04);
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .hero h2 {
+      margin: 1.25rem 0 0;
+      font-size: clamp(2.4rem, 5vw, 4.5rem);
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+    }
+
+    .lead {
+      margin: 1.25rem 0 0;
+      max-width: 720px;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-top: 1.8rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 1.1rem;
+      box-shadow: 0 12px 35px rgba(15,23,42,0.05);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.35rem;
+      line-height: 1.1;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 0.35rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, #111827 0%, #0f172a 100%);
+      color: #fff;
+      border-radius: 32px;
+      padding: 2rem;
+      box-shadow: 0 30px 70px rgba(15, 23, 42, 0.22);
+    }
+
+    .hero-card h3 {
+      margin: 0.35rem 0 0;
+      font-size: 1.75rem;
+      line-height: 1.15;
+    }
+
+    .hero-card p {
+      margin: 0.9rem 0 0;
+      color: rgba(255,255,255,0.78);
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .mini-box {
+      padding: 1rem;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 22px;
+    }
+
+    .mini-box strong {
+      display: block;
+      font-size: 0.95rem;
+    }
+
+    .mini-box span {
+      display: block;
+      margin-top: 0.35rem;
+      color: rgba(255,255,255,0.72);
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+
+    section.block {
+      padding: 5rem 0;
+    }
+
+    .section-head {
+      max-width: 760px;
+      margin-bottom: 2rem;
+    }
+
+    .kicker {
+      margin: 0;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .section-head h3 {
+      margin: 0.7rem 0 0;
+      font-size: clamp(2rem, 3vw, 3rem);
+      line-height: 1.1;
+    }
+
+    .section-head p {
+      margin: 1rem 0 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.2rem;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 1.5rem;
+      box-shadow: 0 14px 35px rgba(15,23,42,0.05);
+    }
+
+    .card .icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+    }
+
+    .card h4 {
+      margin: 1rem 0 0;
+      font-size: 1.2rem;
+    }
+
+    .card p {
+      margin: 0.7rem 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .alt {
+      background: #f8fafc;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .industries {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0.9rem;
+      margin-top: 2rem;
+    }
+
+    .pill {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 0.95rem 0.85rem;
+      text-align: center;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(15,23,42,0.04);
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.2rem;
+    }
+
+    .process-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 1.5rem;
+      box-shadow: 0 14px 35px rgba(15,23,42,0.05);
+    }
+
+    .process-card .step {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #94a3b8;
+      letter-spacing: 0.08em;
+    }
+
+    .process-card h4 {
+      margin: 0.7rem 0 0;
+      font-size: 1.2rem;
+    }
+
+    .process-card p {
+      margin: 0.7rem 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .pricing-wrap {
+      background: linear-gradient(180deg, #111827 0%, #0f172a 100%);
+      color: #fff;
+      border-radius: 36px;
+      padding: 2.5rem;
+      box-shadow: 0 30px 70px rgba(15, 23, 42, 0.18);
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .pricing-wrap p,
+    .pricing-wrap li {
+      color: rgba(255,255,255,0.78);
+    }
+
+    .pricing-box {
+      background: #fff;
+      color: var(--text);
+      border-radius: 28px;
+      padding: 2rem;
+    }
+
+    .pricing-box .label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .price {
+      margin-top: 1rem;
+      font-size: 3.4rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .faq {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 1.4rem;
+      box-shadow: 0 12px 30px rgba(15,23,42,0.04);
+    }
+
+    .faq h4 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .faq p {
+      margin: 0.6rem 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .contact-box {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 32px;
+      padding: 2rem;
+      box-shadow: 0 14px 35px rgba(15,23,42,0.04);
+    }
+
+    form { margin-top: 1.5rem; }
+    .field { margin-bottom: 1rem; }
+    label {
+      display: block;
+      margin-bottom: 0.45rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 0.95rem 1rem;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      font: inherit;
+      color: var(--text);
+      background: #fff;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #94a3b8;
+      box-shadow: 0 0 0 4px rgba(148, 163, 184, 0.15);
+    }
+
+    .direct-email {
+      margin-top: 1.25rem;
+      padding: 1rem 1.1rem;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 2rem 0 2.5rem;
+      background: #fff;
+    }
+
+    .footer-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .pricing-grid,
+      .split {
+        grid-template-columns: 1fr;
+      }
+
+      .cards,
+      .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .industries {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 4.5rem 0 3rem; }
+      .stats,
+      .cards,
+      .process-grid,
+      .industries,
+      .mini-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-wrap,
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav {
+        padding: 0.75rem 0;
+      }
+
+      .btn { width: 100%; }
+      .hero-actions { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <div class="brand">
+        <h1>ISSI Digital</h1>
+        <p>Websites for service businesses</p>
+      </div>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn btn-primary" href="#contact">Request a Proposal</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow"><span class="dot"></span>Built for small businesses that need results, not fluff</div>
+        <h2>Modern websites that help service businesses look credible and generate more leads.</h2>
+        <p class="lead">
+          ISSI Digital builds clean, conversion-focused websites for service businesses that are tired of outdated layouts,
+          weak calls-to-action, and websites that do nothing but sit there.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">Request a Proposal</a>
+          <a class="btn btn-secondary" href="#pricing">View Pricing</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>5 Pages</strong><span>Core website package</span></div>
+          <div class="stat"><strong>$1,200</strong><span>Flat-rate starting offer</span></div>
+          <div class="stat"><strong>Mobile-First</strong><span>Built for real users</span></div>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="kicker" style="color:#7dd3fc;">ISSI Digital</div>
+        <h3>Simple websites. Clear message. Stronger trust.</h3>
+        <p>
+          Ideal for small businesses that need a better online presence without getting dragged into a giant custom project.
+        </p>
+        <div class="mini-grid">
+          <div class="mini-box"><strong>Clear Calls-to-Action</strong><span>Designed to help visitors know exactly what to do next.</span></div>
+          <div class="mini-box"><strong>Modern Layouts</strong><span>No clutter, no dated template look, no confusion.</span></div>
+          <div class="mini-box"><strong>Fast & Focused</strong><span>Built to be simple, professional, and easy to trust.</span></div>
+          <div class="mini-box"><strong>Business-Minded</strong><span>Built by people who understand operations, not just design trends.</span></div>
+        </div>
+        <p style="margin-top:1.25rem; font-size:0.85rem; color:rgba(255,255,255,0.62);">ISSI Digital is a division of Inner Space Systems, Inc.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="block">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">Services</p>
+        <h3>What we help small businesses with</h3>
+        <p>
+          We keep the offer simple. The goal is to get you a better website that looks modern, builds trust, and creates an easier path for customers to contact you.
+        </p>
+      </div>
+
+      <div class="cards">
+        <div class="card"><div class="icon"></div><h4>Website Design</h4><p>Clean, modern websites built to make small businesses look credible and generate more inquiries.</p></div>
+        <div class="card"><div class="icon"></div><h4>Website Redesigns</h4><p>We replace outdated, template-heavy, hard-to-use websites with something faster, clearer, and easier to trust.</p></div>
+        <div class="card"><div class="icon"></div><h4>Lead-Focused Pages</h4><p>We structure pages around calls, quote requests, and contact actions instead of just making a site look pretty.</p></div>
+        <div class="card"><div class="icon"></div><h4>Domain & Email Setup</h4><p>We can also help simplify the messy backend — domain setup, routing, and clean business email configuration.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">Industries</p>
+        <h3>Focused on service businesses</h3>
+        <p>
+          HVAC is a current focus, but the broader goal is helping service businesses present themselves better online and convert more of the traffic they already get.
+        </p>
+      </div>
+      <div class="industries">
+        <div class="pill">HVAC</div>
+        <div class="pill">Plumbing</div>
+        <div class="pill">Electrical</div>
+        <div class="pill">Roofing</div>
+        <div class="pill">Moving & Delivery</div>
+        <div class="pill">Professional Services</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" class="block">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">Process</p>
+        <h3>A simple process that doesn’t waste your time</h3>
+      </div>
+      <div class="process-grid">
+        <div class="process-card"><div class="step">01</div><h4>Review</h4><p>We look at your current website and identify what is hurting clarity, trust, and conversions.</p></div>
+        <div class="process-card"><div class="step">02</div><h4>Build</h4><p>We design a modern, mobile-first website with strong calls-to-action and a cleaner structure.</p></div>
+        <div class="process-card"><div class="step">03</div><h4>Refine</h4><p>You review the draft, we make agreed revisions, and prepare everything for launch.</p></div>
+        <div class="process-card"><div class="step">04</div><h4>Launch</h4><p>Once approved, we launch the site and hand off the essentials so you can move forward confidently.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="block">
+    <div class="container pricing-wrap">
+      <div class="pricing-grid">
+        <div>
+          <p class="kicker" style="color:#7dd3fc;">Pricing</p>
+          <h3 style="margin:0.7rem 0 0; font-size:clamp(2rem, 3vw, 3rem); line-height:1.1;">Straightforward pricing for a clean 5-page site</h3>
+          <p style="margin-top:1rem; font-size:1.05rem; max-width:700px;">
+            This is for businesses that need a strong, professional presence without getting dragged into a bloated agency proposal.
+          </p>
+          <ul style="margin-top:1.25rem; padding-left:1.1rem;">
+            <li>Home page</li>
+            <li>Services page</li>
+            <li>About page</li>
+            <li>Contact page</li>
+            <li>One additional custom content page</li>
+            <li>Mobile-first layout</li>
+            <li>Basic SEO structure</li>
+          </ul>
+        </div>
+        <div class="pricing-box">
+          <div class="label">Core Package</div>
+          <div class="price">$1,200</div>
+          <p style="margin-top:0.8rem; color:var(--muted);">Flat-rate 5-page website package</p>
+          <div style="margin-top:1.25rem; color:var(--muted); font-size:0.95rem;">
+            <div>50% deposit to start</div>
+            <div style="margin-top:0.45rem;">50% due before launch</div>
+            <div style="margin-top:0.45rem;">Hosting and domain costs separate unless stated otherwise</div>
+          </div>
+          <a class="btn btn-primary" href="#contact" style="margin-top:1.5rem; width:100%;">Request a Proposal</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="container split">
+      <div>
+        <div class="section-head">
+          <p class="kicker">FAQ</p>
+          <h3>Common questions</h3>
+        </div>
+        <div class="faq-list">
+          <div class="faq"><h4>Who is this for?</h4><p>ISSI Digital is built for small businesses that need a professional website without agency-level complexity or bloated pricing.</p></div>
+          <div class="faq"><h4>Do you only work with HVAC companies?</h4><p>No. HVAC is a current focus, but we also work with other service businesses and local professional companies.</p></div>
+          <div class="faq"><h4>How much does a basic website cost?</h4><p>Our core 5-page website package starts at $1,200. That keeps the offer simple, clear, and easy to budget for.</p></div>
+          <div class="faq"><h4>How long does it take?</h4><p>Most basic informational sites can be completed in about 2–3 weeks once content, approvals, and the deposit are in place.</p></div>
+        </div>
+      </div>
+
+      <div id="contact" class="contact-box">
+        <p class="kicker">Contact</p>
+        <h3 style="margin:0.7rem 0 0; font-size:clamp(2rem, 3vw, 3rem); line-height:1.1;">Request a proposal</h3>
+        <p style="margin-top:1rem; color:var(--muted); font-size:1.02rem;">
+          Use this section to capture inquiries from outreach and future traffic. Keep it simple and direct.
+        </p>
+
+        <form>
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" type="text" placeholder="Your name" />
+          </div>
+          <div class="field">
+            <label for="business">Business Name</label>
+            <input id="business" type="text" placeholder="Your business name" />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="name@business.com" />
+          </div>
+          <div class="field">
+            <label for="message">What do you need help with?</label>
+            <textarea id="message" rows="5" placeholder="Tell us a little about your current website and what you want improved."></textarea>
+          </div>
+          <button class="btn btn-primary" type="button" style="width:100%;">Send Request</button>
+        </form>
+
+        <div class="direct-email"><strong style="color:var(--text);">Direct contact:</strong> braden@issidigital.com</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-wrap">
+      <div>
+        <strong style="color:var(--text);">ISSI Digital</strong><br />
+        <span>A division of Inner Space Systems, Inc.</span>
+      </div>
+      <div>© 2026 ISSI Digital. All rights reserved.</div>
+    </div>
+  </footer>
+</body>
+</html>
